@@ -45,8 +45,10 @@ flowchart LR
     E --> D
 ```
 
-- **Threat model:** 14 assets, 7 trust boundaries, 43 threats. Each threat is either answered by a named requirement
-  or recorded as a gap.
+- **Threat model:** 14 assets, 7 trust boundaries, 43 threats, each classified by STRIDE category and against the
+  OWASP Top 10 for LLM Applications (prompt injection, sensitive information disclosure, improper output handling,
+  excessive agency, unbounded consumption). Each threat is either answered by a named requirement or recorded as a
+  gap.
 - **Writing it before reading the code** made it say what the design *requires*, not what the code happens to do.
 - **The security plan** then checked each control against the code, tests and deployment files, with evidence for
   each.
@@ -85,7 +87,8 @@ flowchart LR
 
 ### 3. Redaction happens before the LLM and before storage
 
-- Payment and loyalty data are removed at the OCR boundary, and the type system makes it impossible to skip
+- Privacy by design: data minimisation starts at the first step that sees the data.
+- Payment card and loyalty-card numbers (sensitive personal data) are removed at the OCR boundary, and the type system makes it impossible to skip
   ([see the code](code-excerpts.md#1-a-type-only-redact-can-produce)).
 - Photos are transient: memory-backed temp storage only, deleted in a `finally` block, with metadata stripped before
   the OCR provider sees a re-encoded JPEG.
@@ -95,8 +98,8 @@ flowchart LR
 
 ### 4. LLM agents have read-only tools and a human presses Save
 
-- Agents return validated proposals only: three read-only tools, no write, send or network tool, and redacted text
-  only ([see the code](code-excerpts.md#4-the-agent-reads-and-proposes-nothing-more)).
+- Least privilege for LLM agents: they return validated proposals only, with three read-only tools, no write,
+  send or network tool, and redacted text only ([see the code](code-excerpts.md#4-the-agent-reads-and-proposes-nothing-more)).
 - The damage a prompt injection can do depends on what the agent can do. Here, the worst case is a wrong proposal
   that a person sees and the Referee checks.
 - Output is bounded: amounts and fields are validated, and control and bidirectional characters are stripped before
@@ -131,7 +134,8 @@ flowchart LR
 
 ### 8. Releases are pinned end to end
 
-- Container images and base images pinned by digest; dependencies hash-locked; CI actions pinned by commit SHA.
+- Software supply-chain security: container images and base images pinned by digest; dependencies hash-locked; CI
+  actions pinned by commit SHA; Dependabot proposes updates after a cooldown.
 - Only the release job can write packages, it publishes only tags on `main`, and it never re-pushes a version.
 - A digest pins the image but not the file that says how to run it, so deploys read the compose file from the
   release tag and cross-check the image digest, and refuse a compose file that asks for host access.

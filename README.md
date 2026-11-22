@@ -25,7 +25,8 @@ financial data, LLMs and a chat platform, built so that a mistake in any one of 
 > representative [code excerpts](docs/code-excerpts.md).
 
 **Contents:** [How a receipt flows](#how-a-receipt-flows) · [Design highlights](#design-highlights) ·
-[By the numbers](#by-the-numbers) · [How it was built](#how-it-was-built) · [Read more](#read-more)
+[By the numbers](#by-the-numbers) · [How it was built](#how-it-was-built) ·
+[What I'd do differently](#what-id-do-differently) · [Skills demonstrated](#skills-demonstrated) · [Read more](#read-more)
 
 ## How a receipt flows
 
@@ -79,16 +80,40 @@ draft goes back through the same Referee before anything is saved.
 
 | Area | Choices |
 |---|---|
-| **Language and runtime** | Python 3.14, `uv` with a hash-locked lockfile |
-| **Telegram** | `python-telegram-bot`, long polling (no inbound port) |
-| **OCR and LLMs** | Google Cloud Vision; Pydantic AI agents with typed, validated outputs |
-| **Storage** | SQLite with additive, snapshotted migrations; a versioned JSON data contract for the export |
-| **Observability** | OpenTelemetry traces into a private, authenticated Phoenix instance |
-| **Delivery** | GitHub Actions pinned by SHA, container images pinned by digest, deploys from tagged releases only |
-| **Quality gate** | `ruff`, `ruff format`, `import-linter` and `pytest` on every push; real receipts never used as fixtures |
+| **Language and runtime** | Python 3.14 with type hints throughout, `uv` with a hash-locked lockfile |
+| **Architecture** | Hexagonal (ports and adapters), pure domain model, 24 Architecture Decision Records (ADRs) |
+| **Telegram** | `python-telegram-bot` on the Telegram Bot API, long polling (no inbound port) |
+| **OCR and LLMs** | Google Cloud Vision OCR; Pydantic AI agents with structured, validated outputs and read-only tool calling |
+| **Data** | SQLite with additive, snapshotted migrations; a data contract in JSON Schema 2020-12 with semantic versioning |
+| **Observability** | OpenTelemetry tracing into a private, authenticated Arize Phoenix instance; heartbeat monitoring and alerting |
+| **CI/CD and delivery** | GitHub Actions pinned by commit SHA, Docker images pinned by digest, Docker Compose deploys from tagged releases only, Dependabot updates |
+| **Testing and quality gate** | `pytest` (unit, end-to-end and migration tests), `ruff`, `import-linter`; synthetic fixtures only, never real receipts |
 
-The project was built story by story with an agent-driven development loop: specs, implementation and review by
-separate models, with every architectural decision recorded before code depended on it.
+The project was built story by story with AI-assisted, agent-driven development: a written spec per story, then
+implementation and code review by separate models, with every architectural decision recorded before code depended
+on it.
+
+## What I'd do differently
+
+- **Start with configuration-only membership.** The first version had an in-bot invite flow. Every defect the review
+  found in membership lived in that path, so it was cut in favour of two IDs in configuration.
+- **Test alerts against the real library, not its documentation.** The first polling alert counted errors that the
+  library never actually reports. The fix came with a test that drives the library's real polling loop.
+- **Put real receipts through the parser on day one.** The first day of real shopping found parsing bugs that
+  synthetic fixtures hadn't. Every missed receipt now becomes an anonymised parser test.
+
+## Skills demonstrated
+
+| Area | Shown by |
+|---|---|
+| **AI and LLM engineering** | LLM agents with structured outputs and least-privilege tool calling; prompt injection defence; human-in-the-loop approval; LLM cost controls |
+| **Application security** | Threat modelling (STRIDE, OWASP Top 10 for LLM Applications); secure by design; defence in depth; PII redaction enforced by types; security review |
+| **Privacy engineering** | Data minimisation, transient image handling, metadata stripping, bounded retention |
+| **Software architecture** | Hexagonal architecture, domain-driven boundaries, ADRs, data contracts, enforced dependency rules |
+| **Backend engineering** | Python, async I/O, Telegram Bot API, OCR, image processing (HEIC, Pillow), SQLite and schema migrations |
+| **DevSecOps and supply chain** | CI/CD with GitHub Actions, pinned dependencies and actions, container hardening, Docker, release engineering |
+| **Testing** | 1,825 automated tests: unit, end-to-end, migration and architecture tests, with in-memory fakes for every port |
+| **Operations** | Observability with OpenTelemetry, monitoring and alerting, runbooks, production support |
 
 ## Read more
 
