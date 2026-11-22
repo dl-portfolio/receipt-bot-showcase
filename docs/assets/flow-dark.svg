@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1298" viewBox="0 0 840 1298" role="img" aria-labelledby="t d">
+  <title id="t">How a receipt flows</title>
+  <desc id="d">1. Receipt photo: A household member sends it in Telegram. Gate "Allowlist gate": anyone else gets silence: no reply, no error. 2. Intake: HEIC → JPEG · metadata stripped · temp file only. 3. OCR: Google Vision reads the image. 4. Redact: Card and payment data removed, enforced by types. (Trust boundary: no card data below this line.) 5. Code Parse: Deterministic parser · money in integer pence. 6. Referee: Line items − discounts = total, to the penny. Gate "Adds up?": if not, the LLM proposes a corrected draft (read-only tools), which goes back to the Referee. 7. Summary and Save: The member checks it in chat and taps Save. 8. Versioned store: SQLite · every correction is a new revision. 9. Data contract export: Versioned schema, read by the budget project.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#14213d"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.04"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#94a3b8"/></marker>
+  </defs>
+  <rect width="840" height="1298" rx="18" fill="url(#bg)"/>
+  <rect width="840" height="1298" rx="18" fill="url(#grid)"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="36" y="40" fill="#94a3b8" font-size="15" font-weight="600" letter-spacing="1.5">HOW A RECEIPT FLOWS</text>
+    <rect x="96" y="64" width="450" height="76" rx="14" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+    <circle cx="58" cy="102" r="17" fill="#38bdf8"/><text x="58" y="108" fill="#0b1220" font-size="16" font-weight="700" text-anchor="middle">1</text>
+    <text x="120" y="96" fill="#f8fafc" font-size="19" font-weight="700">Receipt photo</text>
+    <text x="120" y="120" fill="#cbd5e1" font-size="15">A household member sends it in Telegram</text>
+    <path d="M321.0 176 L439.0 208.0 L321.0 240 L203.0 208.0 Z" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.24000000000000002" stroke-width="1.5"/>
+    <text x="321.0" y="214" fill="#f8fafc" font-size="17" font-weight="700" text-anchor="middle">Allowlist gate</text>
+    <rect x="592" y="170" width="224" height="76" rx="14" fill="#94a3b8" fill-opacity="0.12" stroke="#94a3b8" stroke-opacity="0.55" stroke-dasharray="5 5"/>
+    <text x="608" y="201" fill="#f8fafc" font-size="16" font-weight="700">Anyone else</text>
+    <text x="608" y="224" fill="#cbd5e1" font-size="13">Silence: no reply, no error</text>
+    <path d="M443.0 208 H586" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="516" y="199" fill="#94a3b8" font-size="13" font-weight="600" text-anchor="middle">not allowed</text>
+    <rect x="96" y="276" width="450" height="76" rx="14" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+    <circle cx="58" cy="314" r="17" fill="#38bdf8"/><text x="58" y="320" fill="#0b1220" font-size="16" font-weight="700" text-anchor="middle">2</text>
+    <text x="120" y="308" fill="#f8fafc" font-size="19" font-weight="700">Intake</text>
+    <text x="120" y="332" fill="#cbd5e1" font-size="15">HEIC → JPEG · metadata stripped · temp file only</text>
+    <rect x="96" y="388" width="450" height="76" rx="14" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+    <circle cx="58" cy="426" r="17" fill="#38bdf8"/><text x="58" y="432" fill="#0b1220" font-size="16" font-weight="700" text-anchor="middle">3</text>
+    <text x="120" y="420" fill="#f8fafc" font-size="19" font-weight="700">OCR</text>
+    <text x="120" y="444" fill="#cbd5e1" font-size="15">Google Vision reads the image</text>
+    <rect x="96" y="500" width="450" height="76" rx="14" fill="#ffffff" fill-opacity="0.05" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="2"/>
+    <circle cx="58" cy="538" r="17" fill="#38bdf8"/><text x="58" y="544" fill="#0b1220" font-size="16" font-weight="700" text-anchor="middle">4</text>
+    <g transform="translate(512 538)"><g transform="scale(0.24)"><path d="M0 -94 L76 -64 V-2 C76 48 42 82 0 100 C-42 82 -76 48 -76 -2 V-64 Z" fill="#38bdf8" fill-opacity="0.78" stroke="#38bdf8" stroke-width="7" stroke-linejoin="round"/><path d="M-30 4 L-8 26 L32 -20" fill="none" stroke="#0b1220" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+    <text x="120" y="532" fill="#f8fafc" font-size="19" font-weight="700">Redact</text>
+    <text x="120" y="556" fill="#cbd5e1" font-size="15">Card and payment data removed, enforced by types</text>
+    <path d="M28 609 H812" stroke="#38bdf8" stroke-width="2" stroke-dasharray="8 7"/>
+    <rect x="497" y="596" width="303" height="26" rx="13" fill="#14213d" stroke="#38bdf8" stroke-opacity="0.6"/><text x="648" y="614" fill="#7dd3fc" font-size="12" font-weight="700" letter-spacing="0.8" text-anchor="middle">NO CARD DATA BELOW THIS LINE</text>
+    <rect x="96" y="642" width="450" height="76" rx="14" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+    <circle cx="58" cy="680" r="17" fill="#38bdf8"/><text x="58" y="686" fill="#0b1220" font-size="16" font-weight="700" text-anchor="middle">5</text>
+    <text x="120" y="674" fill="#f8fafc" font-size="19" font-weight="700">Code Parse</text>
+    <text x="120" y="698" fill="#cbd5e1" font-size="15">Deterministic parser · money in integer pence</text>
+    <rect x="96" y="754" width="450" height="76" rx="14" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+    <circle cx="58" cy="792" r="17" fill="#38bdf8"/><text x="58" y="798" fill="#0b1220" font-size="16" font-weight="700" text-anchor="middle">6</text>
+    <text x="120" y="786" fill="#f8fafc" font-size="19" font-weight="700">Referee</text>
+    <text x="120" y="810" fill="#cbd5e1" font-size="15">Line items − discounts = total, to the penny</text>
+    <path d="M321.0 866 L439.0 898.0 L321.0 930 L203.0 898.0 Z" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.24000000000000002" stroke-width="1.5"/>
+    <text x="321.0" y="904" fill="#f8fafc" font-size="17" font-weight="700" text-anchor="middle">Adds up?</text>
+    <rect x="592" y="860" width="224" height="76" rx="14" fill="#a78bfa" fill-opacity="0.12" stroke="#a78bfa" stroke-opacity="0.55" stroke-dasharray="0"/>
+    <text x="608" y="891" fill="#c4b5fd" font-size="16" font-weight="700">LLM proposes a fix</text>
+    <text x="608" y="914" fill="#cbd5e1" font-size="13">Read-only tools · returns a draft</text>
+    <path d="M443.0 898 H586" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="516" y="889" fill="#94a3b8" font-size="13" font-weight="600" text-anchor="middle">no</text>
+    <path d="M704.0 858 V792 H552" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+    <text x="714.0" y="831" fill="#c4b5fd" font-size="13" font-weight="600">re-checked</text>
+    <rect x="96" y="966" width="450" height="76" rx="14" fill="#ffffff" fill-opacity="0.05" stroke="#4ade80" stroke-opacity="0.7" stroke-width="2"/>
+    <circle cx="58" cy="1004" r="17" fill="#4ade80"/><text x="58" y="1010" fill="#0b1220" font-size="16" font-weight="700" text-anchor="middle">7</text>
+    <text x="120" y="998" fill="#f8fafc" font-size="19" font-weight="700">Summary and Save</text>
+    <text x="120" y="1022" fill="#cbd5e1" font-size="15">The member checks it in chat and taps Save</text>
+    <rect x="96" y="1078" width="450" height="76" rx="14" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+    <circle cx="58" cy="1116" r="17" fill="#38bdf8"/><text x="58" y="1122" fill="#0b1220" font-size="16" font-weight="700" text-anchor="middle">8</text>
+    <text x="120" y="1110" fill="#f8fafc" font-size="19" font-weight="700">Versioned store</text>
+    <text x="120" y="1134" fill="#cbd5e1" font-size="15">SQLite · every correction is a new revision</text>
+    <rect x="96" y="1190" width="450" height="76" rx="14" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+    <circle cx="58" cy="1228" r="17" fill="#38bdf8"/><text x="58" y="1234" fill="#0b1220" font-size="16" font-weight="700" text-anchor="middle">9</text>
+    <text x="120" y="1222" fill="#f8fafc" font-size="19" font-weight="700">Data contract export</text>
+    <text x="120" y="1246" fill="#cbd5e1" font-size="15">Versioned schema, read by the budget project</text>
+    <path d="M321.0 144 V170" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M321.0 244 V270" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="333.0" y="262" fill="#4ade80" font-size="13" font-weight="600">allowed</text>
+    <path d="M321.0 356 V382" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M321.0 468 V494" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M321.0 580 V636" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M321.0 722 V748" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M321.0 834 V860" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M321.0 934 V960" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="333.0" y="952" fill="#4ade80" font-size="13" font-weight="600">yes</text>
+    <path d="M321.0 1046 V1072" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M321.0 1158 V1184" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+  </g>
+</svg>
