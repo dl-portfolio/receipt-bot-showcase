@@ -5,7 +5,6 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/python-3.14-3776AB?logo=python&amp;logoColor=white" alt="Python 3.14">
-  <img src="https://img.shields.io/badge/tests-1%2C825-16a34a" alt="Tests: 1,825">
   <img src="https://img.shields.io/badge/architecture-hexagonal%2C%20enforced-0284c7" alt="Architecture: hexagonal, enforced">
   <img src="https://img.shields.io/badge/decisions-24%20ADRs-7c3aed" alt="24 architecture decisions">
   <img src="https://img.shields.io/badge/source-private-64748b" alt="Source: private">
@@ -72,9 +71,9 @@ draft goes back through the same Referee before anything is saved.
 
 ## By the numbers
 
-| 1,825 | 3 | 24 | 43 |
-|:---:|:---:|:---:|:---:|
-| tests: unit, end-to-end, migration | enforced architecture contracts | recorded architecture decisions | threats modelled and checked against the build |
+| 3 | 24 | 43 |
+|:---:|:---:|:---:|
+| enforced architecture contracts | recorded architecture decisions | threats modelled and checked against the build |
 
 ## How it was built
 
